@@ -2,6 +2,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  let ball=document.querySelector('.ball');//targeting ball
  let table=document.querySelector('.game-area');//targeting game-area
  let paddle=document.querySelector('.paddle');
+ let score=0;
+ let scoreDisplay=document.querySelector('.score');
  let ballX=20;
  let ballY=30;
  ball.style.left=`${ballX}px`;
@@ -28,6 +30,8 @@ if(ballX<paddleright&&
   ballY>paddle.offsetTop&&ballBottom<paddleBottom)
 {
      dx*=-1;
+     score+=1;
+     scoreDisplay.textContent=`score:${score}`;
 }
 
   if(ballX>table.offsetWidth-ball.offsetWidth||ballX<=0) dx*=-1
